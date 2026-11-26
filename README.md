@@ -57,6 +57,12 @@ sdd-lab/
 │   ├── specs/
 │   └── changes/
 ├── .claude/                          # comandos /opsx:* y skills de OpenSpec
+├── index.html                        # página principal de la aplicación
+├── css/                              # estilos: tokens de marca (claro/oscuro), base y componentes
+├── js/                               # lógica: base de datos, validaciones, clientes y pantallas
+├── vendor/                           # sql.js (SQLite/WASM), fuente Inter e iconos Lucide
+├── tests/                            # pruebas de las validaciones y de las reglas de clientes
+├── package.json                      # solo para correr las pruebas (npm test)
 ├── assets/
 │   └── brand/
 │       ├── legaltrack-logo-light.png # para fondos claros
@@ -71,9 +77,29 @@ sdd-lab/
         └── legaltrack-manual-visual.pdf
 ```
 
+## Cómo ejecutar la aplicación
+
+No hace falta instalar nada. La aplicación se abre desde un servidor local simple, porque los navegadores no permiten cargar la base de datos (WebAssembly) si se abre `index.html` con doble clic.
+
+1. Abrir una terminal en la carpeta del proyecto.
+2. Ejecutar (necesita Python 3, que ya viene en macOS y en la mayoría de Linux):
+
+   ```
+   python3 -m http.server 8000
+   ```
+
+   *Alternativa:* en VS Code, instalar la extensión **Live Server** y elegir "Open with Live Server" sobre `index.html`.
+3. Abrir <http://localhost:8000/> en el navegador.
+4. Para detener el servidor, `Ctrl + C` en la terminal.
+
+Los datos se guardan en el propio navegador (IndexedDB). Cada navegador tiene su propia base, y borrar los datos del sitio la borra.
+
+**Pruebas** (requiere Node.js): `npm test` ejecuta las pruebas de las validaciones y de las reglas de negocio de clientes.
+
 ## Estado
 
-En etapa de especificación (SDD). El modelo de datos está definido; las reglas y la aplicación todavía no están implementadas.
+- **Gestión de Clientes:** implementada (alta, edición, baja lógica, reactivación y listado con filtros), con tema claro y oscuro. Spec vigente en `openspec/changes/add-gestion-clientes/` (se integra en `openspec/specs/` al archivar el cambio).
+- **Obligaciones, Abogados y Organismos:** pendientes. Sus tablas ya existen en la base, pero todavía no tienen pantallas. El borrador del spec de Obligaciones está en `docs/spec-gestion-obligaciones.md`.
 
 ## Contexto institucional
 

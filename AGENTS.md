@@ -89,7 +89,7 @@ Sigue [`docs/diseno-visual.md`](docs/diseno-visual.md) (resumen del manual de ma
 
 ### Restricciones
 
-- **Sin instalaciones para el alumno:** debe funcionar abriendo la aplicación en un navegador, sin motores ni servidores de base de datos.
+- **Sin instalaciones para el alumno:** no requiere instalar motores ni servidores de base de datos ni dependencias. Se abre desde un servidor local de una línea (`python3 -m http.server`), porque los navegadores bloquean los módulos JavaScript y el WebAssembly si se abre `index.html` con doble clic (`file://`). Ver "Cómo ejecutar" en el `README`.
 - **Sin frameworks ni paso de build** (React, Vue, Tailwind, bundlers, etc.), salvo decisión explícita registrada en este archivo.
 - **Dependencias mínimas:** las esperadas son la librería SQLite/WASM, la fuente Inter y los iconos Lucide (que el manual de marca exige). Toda dependencia nueva debe justificarse y documentarse aquí.
 - **Accesibilidad básica:** HTML semántico, etiquetas en formularios, y la información nunca depende solo del color (ver CA-26 de Obligaciones).
@@ -189,8 +189,13 @@ BREAKING CHANGE: existing databases must be recreated with the new schema.
 4. **Verifica** contra los criterios de aceptación del spec y reporta qué cumpliste y qué no.
 5. **No hagas commit ni push** a menos que se te pida explícitamente; cuando se pida, sigue Conventional Commits en inglés y trabaja en una rama `feature/*`.
 
-## Decisiones pendientes
+## Decisiones técnicas tomadas
 
-- Librería concreta de SQLite/WASM (por ejemplo, `sql.js`).
-- Cómo persistir la base entre sesiones del navegador (por ejemplo, IndexedDB o exportar/importar el archivo), ya que no hay backend.
-- Inicialización del repositorio Git y creación de `main` y `develop` (el proyecto aún no es un repositorio).
+Detalle y alternativas en `openspec/changes/add-gestion-clientes/design.md`.
+
+- **SQLite en el navegador:** `sql.js`, con copia local en `vendor/sqljs/`.
+- **Persistencia:** el archivo de la base se guarda en IndexedDB después de cada modificación y se vuelve a leer antes de cada operación (para que varias pestañas no se pisen). Acceso siempre a través de `js/db.js` (`leer` / `escribir`).
+- **Estructura:** `index.html`, `css/` (tokens, base, componentes), `js/` (datos, validaciones, pantallas) y `vendor/` (dependencias con su licencia).
+- **Validaciones y reglas de negocio:** funciones puras en `js/validaciones.js` y `js/clientes.js`, probadas con `npm test` (`node --test`). Toda regla nueva se agrega con su prueba.
+- **Colores:** solo variables de `css/tokens.css`. El token `--text-secundario` existe porque `--text-muted` no cumple el contraste mínimo sobre el fondo de la página.
+- **Repositorio:** Git inicializado con `main` y `develop` (Gitflow); remoto en GitHub.

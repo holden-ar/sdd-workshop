@@ -1,0 +1,9 @@
+{
+  "name": "legaltrack",
+  "private": true,
+  "type": "module",
+  "description": "LegalTrack: seguimiento de vencimientos de obligaciones (proyecto académico). Solo se usa para correr las pruebas con `npm test`; la aplicación no tiene dependencias ni paso de build.",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

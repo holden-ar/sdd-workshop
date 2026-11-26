@@ -31,6 +31,8 @@ SQLite compilado a WebAssembly, con una API simple y sin servidor. Se incluye un
 `sql.js` trabaja en memoria. Después de cada operación que modifica datos, se guarda el archivo completo de la base en IndexedDB, y al abrir la app se recarga desde ahí.
 - *Alternativas:* `localStorage` (límite de unos 5 MB y requiere codificar el archivo); exportar/importar a mano (el usuario perdería datos si se olvida); OPFS (soporte menos uniforme).
 - *Consecuencia:* los datos viven en el navegador del usuario. Borrar los datos del sitio borra la base.
+- **Varias pestañas:** cada pestaña tiene su propia copia en memoria, así que antes de cada lectura o escritura se vuelve a leer la base desde IndexedDB. Sin esto, una pestaña con datos viejos pisaría los cambios de otra. Las operaciones se ejecutan de a una (cola) para que no se mezclen.
+- Si el navegador no permite IndexedDB (por ejemplo, navegación privada), la app sigue funcionando en memoria y avisa que los datos se perderán al cerrar.
 
 ### D3. Esquema completo desde el inicio
 Se crean las cuatro tablas del modelo de datos (`cliente`, `abogado`, `organismo`, `obligacion`), aunque solo `cliente` tenga pantallas. Así la regla "no dar de baja con obligaciones pendientes" se puede verificar y no hace falta migrar la base cuando llegue Obligaciones.
@@ -82,9 +84,17 @@ El botón "Guardar cliente" se deshabilita (estado *loading*) mientras se guarda
 Surgieron al migrar el spec de `docs/`:
 
 - **Teléfono de más de 30 caracteres:** el borrador fijaba el máximo pero no definía su mensaje. Se agregó "El teléfono no puede superar los 30 caracteres". *Confirmar.*
-- **Singular del mensaje de baja:** con una sola obligación pendiente se muestra "1 obligación pendiente" (en lugar de "1 obligaciones"). El resto del texto no cambia.
+- **Singular del mensaje de baja:** con una sola obligación pendiente el mensaje concuerda en singular: "El cliente tiene 1 obligación pendiente. Ciérrela o reasígnela antes de darlo de baja." (agregado como escenario en el spec).
+- **`obligacion.estado` sin restricción en la base:** sus valores se definen en el cambio de Obligaciones; por eso el esquema no los limita todavía.
 - **"Pendiente" = sin `fecha_cumplimiento`:** se revisará al especificar Obligaciones (el spec de Obligaciones lo define así en su borrador).
+
+### D10. Detalles resueltos durante la implementación
+
+- **Dependencias en `vendor/`** (cada una con su licencia): `sqljs/` (JS y WASM), `inter/` (fuente variable, subconjuntos latin y latin-ext) y `lucide/` (SVG de los iconos usados). Los iconos se incrustan en `js/iconos.js`, generado a partir de esos SVG.
+- **Pruebas:** `package.json` existe solo para `npm test` (`node --test`); la aplicación no tiene dependencias ni build. `vendor/sqljs/package.json` marca esa carpeta como CommonJS para que Node pueda cargar `sql.js` en las pruebas de la base.
+- **Contraste:** el token `text-muted` del manual (`#64748B`) da 4,34:1 sobre el fondo de la página, menos que el mínimo de 4,5:1. Se agregó `--text-secundario` (derivado, más oscuro en el tema claro) para el subtítulo de página y el conteo, que van sobre ese fondo. `text-muted` queda solo para textos sobre superficies blancas.
+- **Avisos** de confirmación en la esquina inferior derecha para no tapar acciones del encabezado ni los filtros.
 
 ## Open Questions
 
-- Nombre y ubicación exactos de los archivos de la fuente Inter y de los iconos Lucide en `vendor/` (no cambia specs ni tareas).
+Ninguna pendiente.

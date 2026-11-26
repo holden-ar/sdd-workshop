@@ -1,0 +1,114 @@
+/* Tokens de diseño de LegalTrack (ver docs/diseno-visual.md).
+   Los valores cambian según el tema; la estructura y la jerarquía de la interfaz no.
+   Los demás archivos CSS usan solo estas variables: nunca colores fijos. */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- Marca (manual de identidad v1.0) --- */
+  --background: #f1f5f9;
+  --surface: #ffffff;
+  --surface-muted: #e2e8f0;
+  --text: #0b142b;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+  --primary: #087fff;
+  --primary-action: #005bc5;
+  --focus-ring: #087fff;
+
+  /* --- Derivados de los tokens de marca (propuestas de implementación) --- */
+  --primary-action-hover: #004ba3;
+  --on-primary: #ffffff;
+  --enlace: #005bc5;
+  --border-control: #7a8aa0; /* borde de campos: contraste mínimo 3:1 */
+  --text-secundario: #475569; /* texto atenuado sobre el fondo de la página (text-muted no llega a 4,5:1 sobre él) */
+  --danger-action: #b42318;
+  --danger-action-hover: #912018;
+  --error-text: #b42318;
+  --error-bg: #fef3f2;
+  --overlay: rgb(11 20 43 / 55%);
+  --shadow: 0 1px 2px rgb(11 20 43 / 6%), 0 1px 3px rgb(11 20 43 / 8%);
+  --shadow-elevada: 0 10px 30px rgb(11 20 43 / 18%);
+
+  /* Barra lateral (oscura en ambos temas) */
+  --sidebar-bg: #0b142b;
+  --sidebar-borde: transparent;
+  --sidebar-text: #f8fafc;
+  --sidebar-text-muted: #a8b6cc;
+  --sidebar-hover: rgb(255 255 255 / 8%);
+  --sidebar-active-bg: #005bc5;
+
+  /* Estados (fondo suave + texto oscuro). Siempre acompañados de texto. */
+  --estado-ok-bg: #dcfce7;
+  --estado-ok-text: #14532d;
+  --estado-aviso-bg: #fef3c7;
+  --estado-aviso-text: #78350f;
+  --estado-peligro-bg: #fee2e2;
+  --estado-peligro-text: #7f1d1d;
+  --estado-neutro-bg: #e2e8f0;
+  --estado-neutro-text: #334155;
+
+  /* --- Tipografía --- */
+  --fuente: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --texto-xs: 0.8125rem; /* 13 px */
+  --texto-sm: 0.875rem; /* 14 px */
+  --texto-base: 1rem; /* 16 px */
+  --texto-lg: 1.125rem;
+  --texto-xl: 1.5rem;
+  --texto-2xl: 1.75rem;
+
+  /* --- Espaciado (escala 4, 8, 12, 16, 24, 32 y 48) --- */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-5: 24px;
+  --espacio-6: 32px;
+  --espacio-7: 48px;
+
+  /* --- Forma y medidas --- */
+  --radio: 8px;
+  --radio-grande: 12px;
+  --alto-control: 42px;
+  --ancho-sidebar: 240px;
+  --alto-topbar: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b142b;
+    --surface: #111d35;
+    --surface-muted: #1b2942;
+    --text: #f8fafc;
+    --text-muted: #a8b6cc;
+    --border: #33445f;
+    --primary: #087fff;
+    --primary-action: #1768d8;
+    --focus-ring: #60a5fa;
+
+    --primary-action-hover: #1259c2;
+    --enlace: #60a5fa;
+    --border-control: #6b7c99;
+    --text-secundario: #a8b6cc;
+    --danger-action: #d92d20;
+    --danger-action-hover: #b42318;
+    --error-text: #fda29b;
+    --error-bg: #3a1a1e;
+    --overlay: rgb(0 0 0 / 65%);
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 1px 3px rgb(0 0 0 / 40%);
+    --shadow-elevada: 0 10px 30px rgb(0 0 0 / 50%);
+
+    --sidebar-bg: #111d35;
+    --sidebar-borde: #33445f;
+    --sidebar-active-bg: #1768d8;
+
+    --estado-ok-bg: #14392a;
+    --estado-ok-text: #86efac;
+    --estado-aviso-bg: #4a3516;
+    --estado-aviso-text: #fcd34d;
+    --estado-peligro-bg: #4c2128;
+    --estado-peligro-text: #fca5a5;
+    --estado-neutro-bg: #33445f;
+    --estado-neutro-text: #e2e8f0;
+  }
+}

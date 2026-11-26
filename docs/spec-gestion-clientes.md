@@ -1,5 +1,8 @@
 # Spec – Gestión de Clientes
 
+> ⚠️ **Borrador histórico.** Este documento fue el insumo del cambio de OpenSpec `add-gestion-clientes`. La fuente de verdad es ahora [`openspec/changes/add-gestion-clientes/specs/gestion-clientes/spec.md`](../openspec/changes/add-gestion-clientes/specs/gestion-clientes/spec.md) (y, al archivar el cambio, `openspec/specs/gestion-clientes/spec.md`). **No se edita más.**
+> Diferencias con este borrador: se agregó el mensaje "El teléfono no puede superar los 30 caracteres" y la variante en singular del mensaje de baja bloqueada.
+
 > Estado: **Aprobado** (supuestos S-1 a S-5 resueltos) · Basado en [`legaltrack-modelo-datos.md`](legaltrack-modelo-datos.md)
 
 ## 1. Propósito

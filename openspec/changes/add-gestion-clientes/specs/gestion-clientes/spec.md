@@ -110,6 +110,11 @@ El sistema SHALL permitir dar de baja a un cliente activo, previa confirmación 
 - **THEN** el sistema bloquea la baja y muestra el mensaje "El cliente tiene N obligaciones pendientes. Ciérrelas o reasígnelas antes de darlo de baja."
 - **AND** el cliente permanece activo
 
+#### Scenario: Baja bloqueada por una única obligación pendiente
+- **WHEN** el usuario intenta dar de baja a un cliente con 1 obligación pendiente
+- **THEN** el sistema bloquea la baja y muestra el mensaje "El cliente tiene 1 obligación pendiente. Ciérrela o reasígnela antes de darlo de baja."
+- **AND** el cliente permanece activo
+
 #### Scenario: Cancelar la confirmación de baja
 - **WHEN** el usuario cancela la confirmación de baja
 - **THEN** el estado del cliente no cambia
