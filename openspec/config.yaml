@@ -1,0 +1,35 @@
+schema: spec-driven
+
+context: |
+  Project: LegalTrack, a minimalist web app to track compliance deadlines (obligaciones)
+  for a fictional law firm. Academic project (UAI, "Programacion para No Programadores"),
+  built with Spec-Driven Development. Readers are not programmers: write plainly.
+
+  Language: es
+  All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Stack: HTML5, CSS3 (plain, no Tailwind), vanilla JavaScript (ES modules), SQLite in the
+  browser (WebAssembly). No backend, no frameworks, no build step.
+
+  Domain: entities Cliente, Abogado, Organismo and Obligacion (central entity).
+  Use the exact names of docs/legaltrack-modelo-datos.md for tables and columns
+  (snake_case, Spanish: id_cliente, razon_social, fecha_vencimiento).
+  Logical deletion only: clientes and obligaciones are never physically deleted.
+
+  UI language is Spanish. Visual identity: docs/diseno-visual.md.
+  Do not infer functionality from the brand manual mockups; behavior comes only from specs.
+
+  Conventions: SemVer, Gitflow, Conventional Commits (commit messages in English).
+  See AGENTS.md.
+
+rules:
+  proposal:
+    - Include a "Non-goals" section
+    - Keep it understandable for non-programmers
+  specs:
+    - Every requirement MUST have at least one scenario
+    - Reuse the exact validation messages and field names defined for the domain
+    - Record unresolved assumptions explicitly instead of guessing
+  tasks:
+    - Reference the requirement each task satisfies

@@ -1,0 +1,36 @@
+# --- Sistema operativo ---
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# --- Editores / IDEs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Claude Code: configuración personal (no se comparte) ---
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- Secretos y variables de entorno ---
+.env
+.env.*
+!.env.example
+
+# --- Dependencias (por si se instala alguna herramienta) ---
+node_modules/
+
+# --- Bases de datos locales de prueba ---
+# La base de LegalTrack corre en el navegador; estos son archivos exportados a mano.
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Logs y temporales ---
+*.log
+npm-debug.log*
+*.tmp
+.cache/
